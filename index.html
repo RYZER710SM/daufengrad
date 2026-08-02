@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELECTION COMMITTEE OF DAUFENGRAD</title>
+    <style>
+        :root {
+            --bg-color: #0b0e14;
+            --card-bg: #131822;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #1f2937;
+            --error: #ef4444;
+            --success: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .voting-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        /* MONOSPACE EMBLEM & HEADER */
+        .emblem {
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+            color: var(--accent);
+            text-align: center;
+            font-size: 0.8rem;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .committee-title {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 2px;
+            color: #ffffff;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* ALERTS */
+        .alert {
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .alert.error {
+            display: block;
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid var(--error);
+        }
+
+        .alert.success {
+            display: block;
+            background-color: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        /* FORM ELEMENTS */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            background-color: #0b0e14;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: var(--accent);
+        }
+
+        /* PARTY GRID & CARDS */
+        .party-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .party-card {
+            position: relative;
+            background-color: #0b0e14;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .party-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .party-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .party-symbol {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .party-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .party-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* SELECTED STATE */
+        .party-card:has(input[type="radio"]:checked) {
+            border-color: var(--accent);
+            background-color: rgba(56, 189, 248, 0.05);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+        }
+
+        /* SUBMIT BUTTON */
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent);
+            color: #0b0e14;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+        }
+    </style>
+</head>
+<body>
+
+<div class="voting-card">
+    <div class="emblem">
+    /\      /\\
+   //\\    //  \\
+  ///\\\  ///  \\\
+  ||  ||  ||    ||
+==========||====||==========
+  ||  ||  ||    ||
+  \  /    \  /
+   \/      \/
+[ PARLIAMENT OF DAUFENGRAD ]
+    </div>
+
+    <div class="committee-title">ELECTION COMMITTEE OF DAUFENGRAD</div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <form id="votingForm" onsubmit="handleVote(event)">
+        
+        <div class="form-group">
+            <label for="voterId">Voter Identification Number (VID)</label>
+            <input type="text" id="voterId" placeholder="e.g. DFG-9041-X" required>
+        </div>
+
+        <div class="form-group">
+            <label for="voterAge">Voter Age</label>
+            <input type="number" id="voterAge" placeholder="Must be 18 or older" required min="1">
+        </div>
+
+        <div class="form-group">
+            <label>Select Political Party</label>
+            <div class="party-grid">
+                
+                <label class="party-card">
+                    <input type="radio" name="party" value="BPP" required>
+                    <span class="party-symbol">⚡</span>
+                    <div class="party-name">BPP</div>
+                    <div class="party-desc">Daufengrad Progressive Party</div>
+                </label>
+
+                <label class="party-card">
+                    <input type="radio" name="party" value="MJP">
+                    <span class="party-symbol">⚜️</span>
+                    <div class="party-name">MJP</div>
+                    <div class="party-desc">Modern Justice Alliance</div>
+                </label>
+
+                <label class="party-card">
+                    <input type="radio" name="party" value="DAP">
+                    <span class="party-symbol">🌐</span>
+                    <div class="party-name">DAP</div>
+                    <div class="party-desc">Daufengrad Alliance Party</div>
+                </label>
+
+                <label class="party-card">
+                    <input type="radio" name="party" value="NDF">
+                    <span class="party-symbol">🦅</span>
+                    <div class="party-name">NDF</div>
+                    <div class="party-desc">National Democratic Front</div>
+                </label>
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">CAST OFFICIAL BALLOT</button>
+    </form>
+</div>
+
+<script>
+    function handleVote(event) {
+        event.preventDefault();
+
+        const alertBox = document.getElementById('alertBox');
+        const form = document.getElementById('votingForm');
+        
+        const age = parseInt(document.getElementById('voterAge').value, 10);
+        const voterId = document.getElementById('voterId').value.trim();
+        const selectedParty = document.querySelector('input[name="party"]:checked');
+
+        // Age Verification Logic
+        if (age < 18) {
+            alertBox.className = "alert error";
+            alertBox.innerText = "ACCESS DENIED: Sorry, you are not eligible to vote (Must be 18 or older).";
+            return;
+        }
+
+        if (!selectedParty) {
+            alertBox.className = "alert error";
+            alertBox.innerText = "ERROR: Please select a political party before submitting.";
+            return;
+        }
+
+        // Success Logic
+        const partyName = selectedParty.value;
+        alertBox.className = "alert success";
+        alertBox.innerText = `Your vote for ${partyName} has been accounted. This device session will restart shortly. Thank you!`;
+
+        // Simulate terminal restart / reset data after vote
+        setTimeout(() => {
+            form.reset();
+            alertBox.style.display = "none";
+        }, 4000);
+    }
+</script>
+
+</body>
+</html>
